@@ -1,5 +1,3 @@
-# Unit Testing by Class — Handler Package
-
 ## 테스트 파일: `ErrorInfoTest.cpp`
 
 | TestNum | TestName | TestDescription | Pass/Fail |
