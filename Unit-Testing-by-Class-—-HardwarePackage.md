@@ -12,3 +12,12 @@
 | UT-08 | StopCleaning_Twice_IsIdempotent | stopCleaning() 2회 호출해도 크래시 없고 cleaningActive가 false인지 확인 | Pass |
 | UT-09 | PowerUp_DoesNotActivateCleaning | powerUp() 호출 시 cleaningActive는 활성화되지 않는지 확인 | Pass |
 | UT-10 | PowerDown_AfterPowerUp_ClearsBoostActive | powerUp() 후 powerDown() 호출 시 boostActive가 false인지 확인 | Pass |
+
+## 테스트 파일: `SensorTest.cpp`
+
+| TestNum | TestName | TestDescription | Pass/Fail |
+|---------|----------|-----------------|-----------|
+| UT-01 | Constructor_DefaultIsDetectedFalse | 생성 직후 isDetected 기본값이 false인지 확인 | Pass |
+| UT-02 | RequestStatus_ReturnsCurrentState | requestStatus()가 현재 상태를 반환하는지 확인 | Pass |
+| UT-03 | RequestStatus_DoesNotModifyState | requestStatus() 호출 후 상태가 변경되지 않는지 확인 | Pass |
+| UT-04 | GetIsDetected_ReturnsCurrentState | getIsDetected()가 현재 상태를 반환하는지 확인 | Pass |
