@@ -1,5 +1,3 @@
-# Unit Testing by Class — Controller Package
-
 ## 테스트 파일: `RVCPowerControllerTest.cpp`
 
 | TestNum | TestName | TestDescription | Pass/Fail |
@@ -143,3 +141,36 @@
 | UT-106 | ObstacleLeadsToPolicyRightPath | 전방 장애물 + left 감지 + right 미감지 시 RIGHT를 반환하는지 확인 | Pass |
 | UT-107 | ObstacleLeadsToPolicyBackwardPath | 전방 장애물 + left/right 모두 감지 시 BACKWARD를 반환하는지 확인 | Pass |
 | UT-108 | CheckMovementPolicyCalledThreeTimesCallsLeftThreeTimes | checkMovementPolicy() 3회 호출 시 leftSensor callCount가 3인지 확인 | Pass |
+
+---
+
+## 테스트 파일: `CleaningPolicyControllerTest.cpp`
+
+| TestNum | TestName | TestDescription | Pass/Fail |
+|---------|----------|-----------------|-----------|
+| UT-109 | InitialState_IsNormal | 초기 상태가 NORMAL인지 확인 (UC7) | Pass |
+| UT-110 | ChangeToBoost_SetsBoostState | changeToBoost() 호출 후 checkingState()가 BOOST인지 확인 (UC7) | Pass |
+| UT-111 | ChangeToNormal_AfterBoost_SetsNormalState | BOOST 상태에서 changeToNormal() 호출 후 NORMAL로 전환되는지 확인 | Pass |
+| UT-112 | CheckingState_MultipleCallsDoNotModifyState_WhenNormal | NORMAL 상태에서 checkingState() 반복 호출 시 상태가 변하지 않는지 확인 | Pass |
+| UT-113 | CheckingState_MultipleCallsDoNotModifyState_WhenBoost | BOOST 상태에서 checkingState() 반복 호출 시 상태가 변하지 않는지 확인 | Pass |
+| UT-114 | ChangeToNormal_WhenAlreadyNormal_IsIdempotent | 이미 NORMAL 상태에서 changeToNormal() 호출해도 NORMAL을 유지하는지 확인 | Pass |
+| UT-115 | ChangeToBoost_Twice_IsIdempotent | BOOST 상태에서 changeToBoost() 재호출 시 BOOST를 유지하는지 확인 | Pass |
+| UT-116 | ChangeToNormal_Multiple_IsIdempotent | changeToNormal() 연속 호출해도 NORMAL을 유지하는지 확인 | Pass |
+| UT-117 | StateTransition_NormalBoostNormalBoost_IsCorrect | NORMAL → BOOST → NORMAL → BOOST 상태 전이가 올바르게 동작하는지 확인 | Pass |
+
+---
+
+## 테스트 파일: `CleanerTest.cpp`
+
+| TestNum | TestName | TestDescription | Pass/Fail |
+|---------|----------|-----------------|-----------|
+| UT-118 | StartCleaning_ActivatesCleaning | startCleaning() 호출 시 cleaningActive가 true인지 확인 (UC2) | Pass |
+| UT-119 | PowerUp_ActivatesBoost | powerUp() 호출 시 boostActive가 true인지 확인 (UC7) | Pass |
+| UT-120 | StopCleaning_WithoutStart_ShouldNotCrash | startCleaning 없이 stopCleaning() 호출 시 크래시가 발생하지 않는지 확인 | Pass |
+| UT-121 | StopCleaning_AfterStart_ClearsCleaningActive | stopCleaning() 호출 후 cleaningActive가 false인지 확인 | Pass |
+| UT-122 | StopCleaning_AlsoClearsBoostActive | stopCleaning() 호출 시 boostActive도 함께 해제되는지 확인 (UC7) | Pass |
+| UT-123 | PowerDown_WithoutPowerUp_ShouldNotCrash | powerUp 없이 powerDown() 호출 시 크래시가 발생하지 않는지 확인 | Pass |
+| UT-124 | StartCleaning_Twice_IsIdempotent | startCleaning() 2회 호출해도 cleaningActive가 유지되는지 확인 | Pass |
+| UT-125 | StopCleaning_Twice_IsIdempotent | stopCleaning() 2회 호출해도 크래시 없고 cleaningActive가 false인지 확인 | Pass |
+| UT-126 | PowerUp_DoesNotActivateCleaning | powerUp() 호출 시 cleaningActive는 활성화되지 않는지 확인 | Pass |
+| UT-127 | PowerDown_AfterPowerUp_ClearsBoostActive | powerUp() 후 powerDown() 호출 시 boostActive가 false인지 확인 | Pass |
