@@ -93,9 +93,7 @@
 | ST-04 | Error_CleanerDoesNotResumeCleaning | 오류 발생 후 청소기가 NORMAL 모드가 되지 않는지 확인 | Negative |
 | ST-05 | Error_MotorDoesNotMoveForward | 오류 발생 후 모터가 FORWARD 상태가 되지 않는지 확인 | Negative |
 | ST-06 | Error_CleanerDoesNotEnterBoost | 오류 발생 후 청소기가 BOOST 모드가 되지 않는지 확인 | Negative |
-| ST-07 | Error_MotorDoesNotTurnLeft | 오류 발생 후 모터가 TURN_LEFT 상태가 되지 않는지 확인 | Negative |
-| ST-08 | Error_MotorDoesNotTurnRight | 오류 발생 후 모터가 TURN_RIGHT 상태가 되지 않는지 확인 | Negative |
-| ST-09 | Error_OutputDoesNotContainRVCPrefix | 에러 출력 메시지에 [RVC] 접두사가 포함되지 않는지 확인 | Negative |
+| ST-08 | Error_OutputDoesNotContainRVCPrefix | 에러 출력 메시지에 [RVC] 접두사가 포함되지 않는지 확인 | Negative |
 
 ---
 
