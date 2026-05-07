@@ -108,7 +108,7 @@
 | ST-03 | UC1_Boost_UC8_FinalSafeState | UC1→UC7→UC8: 전원 켜기→부스트 청소→전원 끄기 후 STOPPED/IDLE 상태인지 확인 | Positive |
 | ST-04 | UC9_ThenUC8_SafeShutdownMessageDisplayed | UC9→UC8: 오류 발생 후 전원 끄기 시 [ERROR]·종료 메시지가 모두 출력되는지 확인 | Negative |
 | ST-05 | UC2_Obstacle_UC8_CleanerIsIdle | UC2→UC3→UC8: 청소→장애물 감지→전원 끄기 후 청소기가 IDLE 상태인지 확인 | Negative |
-| ST-06 | UC1_UC2_UC8_NoErrorOutput | UC1→UC2→UC8: 정상 흐름에서 에러 메시지가 출력되지 않는지 확인 | Negative |
+| ST-06 | UC1_UC8_NoErrorOutput | UC1→UC2→UC8: 정상 흐름에서 에러 메시지가 출력되지 않는지 확인 | Negative |
 | ST-07 | UC9_MotorDoesNotResumeAfterError | UC9 이후 별도 재시작 없이 모터가 자동으로 FORWARD 상태가 되지 않는지 확인 | Negative |
 | ST-08 | UC8_CleanerDoesNotAutoRestart | UC8 이후 청소기가 자동으로 재시작되지 않고 IDLE을 유지하는지 확인 | Negative |
 | ST-09 | UC2_UC3_MotorNotForwardAfterObstacle | UC2→UC3: 청소 중 장애물 감지 후 모터가 FORWARD 상태가 되지 않는지 확인 | Negative |
